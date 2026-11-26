@@ -5,19 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. A.P.J. Abdul Kalam - A Digital Story</title>
 
-<!-- Bootstrap 5.3.3 (same CDN link as Practical 7) -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- Internal CSS (all styles are inside this one file) -->
 <style>
-/* =========================================================
-   styles.css  -  External Style Sheet (Practical 4 concepts)
-   Project: Digital Story of Dr. A.P.J. Abdul Kalam
-   Uses: element / class / id selectors, colors, fonts,
-         box model (padding, border, margin), link states
-   ========================================================= */
-
-/* ---------- Element selectors ---------- */
 body {
   background-color: #fff8ec;
   color: #1b2a41;
@@ -36,13 +26,11 @@ h2 {
   font-size: 250%;
 }
 
-/* ---------- Link states ---------- */
 a:link    { color: #0b2447; text-decoration: none; }
 a:visited { color: #0b2447; }
 a:hover   { color: #e8590c; text-decoration: underline; }
 a:active  { color: #138808; }
 
-/* ---------- ID selectors ---------- */
 #header {
   background-color: #0b2447;
   border-bottom: 5px solid #e8590c;
@@ -73,7 +61,7 @@ a:active  { color: #138808; }
 }
 
 #hero {
-  background-color: #f1e6cf;          /* sand: the sea shore */
+  background-color: #f1e6cf;          
   color: #1b2a33;
   padding: 60px 0;
 }
@@ -92,9 +80,6 @@ a:active  { color: #138808; }
   margin-top: 40px;
 }
 
-/* ---------- Story chapters ----------
-   Each chapter has its own background color, so the page
-   slowly changes from sand (sea shore) to dark blue (night sky). */
 .chapter {
   padding: 70px 0;
   border-top: 2px solid rgba(0, 0, 0, 0.2);
@@ -129,7 +114,6 @@ a:active  { color: #138808; }
 
 .place { display: block; margin-top: 8px; }
 
-/* "Remember" box inside each chapter */
 .fact {
   background-color: white;
   color: #1b2a33;
@@ -138,14 +122,12 @@ a:active  { color: #138808; }
   margin-top: 15px;
 }
 
-/* photo frame: border + padding (box model) */
 .photo {
   border: 5px solid #e8590c;
   padding: 6px;
   background-color: white;
 }
 
-/* big emoji "picture" for chapters without a photo */
 .emoji-box {
   border: 5px solid #e8590c;
   background-color: white;
@@ -160,7 +142,6 @@ a:active  { color: #138808; }
   margin-top: 6px;
 }
 
-/* ---------- Hero fact boxes ---------- */
 .fact-box {
   border: 2px solid #e8590c;
   background-color: white;
@@ -174,7 +155,6 @@ a:active  { color: #138808; }
   color: #e8590c;
 }
 
-/* ---------- Other sections ---------- */
 .section { padding: 50px 15px 10px 15px; }
 
 .subtitle {
@@ -230,11 +210,9 @@ a:active  { color: #138808; }
 }
 
 
-/* =========================================================
-   ANIMATIONS  -  pure CSS only (no JavaScript)
-   ========================================================= */
+/* animations*/
 
-/* ---------- Keyframes ---------- */
+
 @keyframes dropIn   { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: none; } }
 @keyframes riseUp   { from { opacity: 0; transform: translateY(40px); }  to { opacity: 1; transform: none; } }
 @keyframes popIn    { 0% { opacity: 0; transform: scale(.5); } 70% { transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
@@ -251,7 +229,6 @@ a:active  { color: #138808; }
 
 html { scroll-behavior: smooth; }
 
-/* ---------- Header and menu ---------- */
 #header { animation: dropIn .8s ease-out both; }
 
 #menu a:link, #menu a:visited {
@@ -262,7 +239,6 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 6px 14px rgba(232, 89, 12, .5);
 }
 
-/* ---------- Hero ---------- */
 #hero h1 {
   animation: riseUp 1s .2s ease-out both;
   background: linear-gradient(90deg, #0b2447, #e8590c, #0b2447);
@@ -285,20 +261,16 @@ html { scroll-behavior: smooth; }
   animation: zoomFade 1.2s .4s ease-out both, floaty 5s 1.6s ease-in-out infinite;
 }
 
-/* ---------- Photos ---------- */
 .photo { transition: transform .4s ease, box-shadow .4s ease; }
 .photo:hover { transform: scale(1.04) rotate(-1.5deg); box-shadow: 0 14px 30px rgba(0,0,0,.35); }
 
-/* ---------- Chapters ---------- */
 .year { animation: glowPulse 3s ease-in-out infinite; }
 
 .fact { transition: transform .3s ease, box-shadow .3s ease; }
 .fact:hover { transform: translateX(8px); box-shadow: 0 6px 16px rgba(0,0,0,.25); }
 
-/* the plane in the "missed dream" chapter flies side to side */
 .emoji-box { animation: flyPlane 4s ease-in-out infinite, borderGlow 3s ease-in-out infinite; }
 
-/* night chapter: twinkling stars */
 .c9 { position: relative; overflow: hidden; }
 .c9::before {
   content: "";
@@ -315,7 +287,6 @@ html { scroll-behavior: smooth; }
 }
 .c9 .container { position: relative; }
 
-/* ---------- Cards: awards, books, team ---------- */
 .award, .book, .member { transition: transform .3s ease, box-shadow .3s ease; }
 .award:hover  { transform: translateY(-10px) rotate(-1deg); box-shadow: 0 14px 26px rgba(232,89,12,.35); }
 .book:hover   { transform: translateY(-10px); box-shadow: 0 14px 26px rgba(11,36,71,.3); }
@@ -327,27 +298,20 @@ html { scroll-behavior: smooth; }
 
 .award { animation: borderGlow 4s ease-in-out infinite; }
 
-/* ---------- Table, alerts, quotes ---------- */
 .table tbody tr { transition: transform .2s ease; }
 .table tbody tr:hover { transform: scale(1.015); }
 .alert { transition: transform .3s ease; }
 .alert:hover { transform: translateX(6px); }
 
-/* ---------- Buttons ---------- */
 .btn { transition: transform .2s ease, box-shadow .2s ease; }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(0,0,0,.25); }
 
-/* ---------- Footer ---------- */
 #footer b { display: inline-block; animation: floaty 4s ease-in-out infinite; }
 
-/* =========================================================
-   SCROLL ANIMATIONS (pure CSS - Chrome, Edge, Safari 26+)
-   Browsers without support simply show everything normally.
-   ========================================================= */
+/*  scroll animations */
 @supports (animation-timeline: view()) {
 
-  /* reading progress bar at the top of the page */
-  body::before {
+    body::before {
     content: "";
     position: fixed; top: 0; left: 0;
     width: 100%; height: 5px;
@@ -358,12 +322,11 @@ html { scroll-behavior: smooth; }
     animation-timeline: scroll(root);
   }
 
-  /* chapters: text slides in from the left, photo from the right */
-  .chapter .col-md-3,
+    .chapter .col-md-3,
   .chapter .col-md-5,
   .chapter .col-md-4 {
-    animation-duration: 1ms;               /* needed by some browsers */
-    animation-fill-mode: both;
+    animation-duration: 1ms;               
+     animation-fill-mode: both;
     animation-timing-function: ease-out;
     animation-timeline: view();
     animation-range: entry 0% entry 55%;
@@ -372,8 +335,7 @@ html { scroll-behavior: smooth; }
   .chapter .col-md-5 { animation-name: riseUp; }
   .chapter .col-md-4 { animation-name: slideR; }
 
-  /* section headings, cards, table rows rise as they appear */
-  .section h2, .section .subtitle,
+    .section h2, .section .subtitle,
   .award, .book, .member,
   .table-responsive, .quote, .card {
     animation: riseUp 1ms ease-out both;
@@ -383,7 +345,6 @@ html { scroll-behavior: smooth; }
   .award { animation: riseUp 1ms ease-out both, borderGlow 4s ease-in-out infinite; animation-timeline: view(), auto; animation-range: entry 0% entry 45%, normal; }
 }
 
-/* ---------- Respect people who prefer less motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -398,7 +359,6 @@ html { scroll-behavior: smooth; }
 
 <body>
 
-<!-- ===================== HEADER + MENU ===================== -->
 <div id="header">
   <h1>Dr. A.P.J. Abdul Kalam: A Digital Story</h1>
   <div id="menu">
@@ -413,7 +373,6 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 
-<!-- ===================== HERO ===================== -->
 <div id="hero">
   <div class="container">
     <div class="row align-items-center">
@@ -439,7 +398,6 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 
-<!-- ===================== STORY (chapters) ===================== -->
 <div id="story">
 
 <div class="chapter c1">
@@ -631,7 +589,6 @@ html { scroll-behavior: smooth; }
 </div>
 </div>
 
-<!-- ===================== BEYOND SCIENCE ===================== -->
 <div class="section container">
   <h2>Beyond Science</h2>
   <p class="subtitle">Kalam played the veena, loved music and loved young minds.</p>
@@ -650,7 +607,6 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 
-<!-- ===================== TIMELINE (table) ===================== -->
 <div class="section container" id="timeline">
   <h2>Life Timeline</h2>
   <p class="subtitle">Important years at a glance.</p>
@@ -676,7 +632,6 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 
-<!-- ===================== AWARDS ===================== -->
 <div class="section container" id="awards">
   <h2>Top Honours</h2>
   <p class="subtitle">Three of India&rsquo;s highest civilian awards.</p>
@@ -687,7 +642,6 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 
-<!-- ===================== BOOKS ===================== -->
 <div class="section container" id="books">
   <h2>His Books</h2>
   <p class="subtitle">Words that still inspire young India.</p>
@@ -699,7 +653,6 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 
-<!-- ===================== QUOTES ===================== -->
 <div class="section container" id="quotes">
   <h2>His Words</h2>
   <p class="subtitle">Quotes widely attributed to Dr. Kalam.</p>
@@ -708,7 +661,7 @@ html { scroll-behavior: smooth; }
   <div class="alert alert-success quote">&ldquo;Excellence is a continuous process and not an accident.&rdquo;</div>
 </div>
 
-<!-- ===================== FEEDBACK FORM ===================== -->
+<!-- feedback form --> 
 <div class="section container" id="feedback">
   <h2>Share Your Feedback</h2>
   <p class="subtitle">Tell us what you liked about this story.</p>
@@ -782,7 +735,6 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 
-<!-- ===================== TEAM ===================== -->
 <div class="section container" id="team">
   <h2>Our Team</h2>
   <p class="subtitle">First Year B.Tech, Computer Workshop-I Lab</p>
@@ -818,7 +770,6 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 
-<!-- ===================== FOOTER ===================== -->
 <div id="footer">
   <p><b>Dr. A.P.J. Abdul Kalam (1931 - 2015)</b></p>
   <p>HTML Lab Project &middot; HTML + CSS + Bootstrap</p>
